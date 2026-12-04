@@ -8,6 +8,6 @@ const d=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice
 if(!k){m.textContent='Страница доступна только по полной ссылке';return}
 try{const key=await crypto.subtle.importKey('raw',d(k),'AES-GCM',false,['decrypt']);
 const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(IV)},key,Uint8Array.from(atob(CT),ch=>ch.charCodeAt(0)));
-const h=new TextDecoder().decode(pt);document.open();document.write(h);document.close();}
+const h=new TextDecoder().decode(pt);const f=document.createElement("iframe");f.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;background:#030305";f.srcdoc=h;m.remove();document.body.appendChild(f);f.onload=()=>{try{document.title=f.contentDocument.title}catch(e){}};}
 catch(e){m.textContent='Ссылка неполная или устарела'}})();
 </script></body></html>
